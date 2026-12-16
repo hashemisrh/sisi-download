@@ -4,35 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111225">
-  <meta name="description" content="دانلود پیام‌رسان سی‌سی برای اندروید. ثبت‌نام بدون شمارهٔ موبایل، فقط با یک آدرس ایمیل. گفتگوی خصوصی و گروهی، ارسال صدا و فایل.">
+  <meta name="description" content="پیام‌رسان سی‌سی برای وب، آیفون، کامپیوتر و اندروید. ورود با ایمیل، گفتگوهای رمزنگاری‌شده و ارسال صدا و فایل.">
   <title>سی‌سی — پیام‌رسان برای اندروید</title>
   <link rel="icon" href="sisi.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="site.js?v=4"></script>
 </head>
 <body>
   <header class="wrap top">
     <a class="brand" href="#home"><img src="sisi.png" alt="" width="34" height="34"><b dir="ltr">sisi</b></a>
-    <nav aria-label="منوی سایت"><a href="#features">امکانات</a><a href="#install">راهنمای نصب</a></nav>
-    <a class="top-download" href="#download">دانلود اندروید <span aria-hidden="true">↓</span></a>
+    <nav aria-label="منوی سایت"><a href="#features">امکانات</a><a href="#security">امنیت</a><a href="#install">راهنمای نصب</a></nav>
+    <a class="top-download" href="./web/">ورود به نسخهٔ وب <span aria-hidden="true">↗</span></a>
   </header>
   <main id="home">
     <section class="wrap hero" id="download">
       <div class="hero-copy">
-        <p class="platform"><img src="sisi.png" alt="" width="31" height="31">پیام‌رسان برای اندروید</p>
+        <p class="platform"><img src="sisi.png" alt="" width="31" height="31">سی‌سی برای وب و اندروید</p>
         <h1>گفتگوهایت<br>در <em>سی‌سی</em></h1>
         <p class="intro">با دوستانت خصوصی یا گروهی گفتگو کن، پیام صوتی بفرست و عکس و فایل‌هایت را به اشتراک بگذار.</p>
         <p class="email-signup"><strong>ثبت‌نام بدون شماره موبایل</strong> برای ساخت حساب فقط یک آدرس ایمیل نیاز داری. کد ورود به همان ایمیل فرستاده می‌شود.</p>
-        <div class="download-row">
-          <a class="button download-button" data-motion href="https://github.com/hashemisrh/sisi-download/releases/latest/download/sisi-messenger.apk">
-            <span class="download-label">دانلود آخرین نسخه</span>
-            <span class="download-icon" aria-hidden="true"><i></i></span>
+        <div class="access-panel">
+          <div class="access-copy">
+            <span class="pwa-label" lang="en" dir="ltr">PWA</span>
+            <h2>سی‌سی در مرورگر</h2>
+            <p>همین حالا بازش کن و اگر خواستی به صفحهٔ اصلی اضافه‌اش کن.</p>
+          </div>
+          <a class="pwa-launch" data-motion href="./web/">
+            <span>باز کردن نسخهٔ وب</span><span class="launch-arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="web-button" href="./web/">باز کردن نسخهٔ وب <span aria-hidden="true">↗</span></a>
+          <ul class="platform-list" aria-label="دستگاه‌ها و مرورگرها">
+            <li><i class="platform-symbol phone-symbol" aria-hidden="true"></i><bdi>iPhone</bdi></li>
+            <li><i class="platform-symbol safari-symbol" aria-hidden="true"></i><bdi>Safari</bdi></li>
+            <li><i class="platform-symbol chrome-symbol" aria-hidden="true"></i><bdi>Chrome</bdi></li>
+            <li><i class="platform-symbol desktop-symbol" aria-hidden="true"></i>کامپیوتر</li>
+          </ul>
         </div>
+        <a class="button download-button android-download" data-motion href="https://github.com/hashemisrh/sisi-download/releases/latest/download/sisi-messenger.apk">
+          <i class="android-symbol" aria-hidden="true"><i></i></i>
+          <span class="download-label">دانلود مستقیم برای اندروید</span>
+          <bdi class="apk-label">APK</bdi><span class="download-icon" aria-hidden="true"><i></i></span>
+        </a>
       </div>
       <div class="preview">
         <div class="line-scene" aria-hidden="true">
@@ -91,6 +105,18 @@
         </article>
       </div>
     </section>
+    <section class="wrap security" id="security" aria-labelledby="security-title">
+      <div class="security-intro">
+        <h2 id="security-title">امنیت و حریم خصوصی در سی‌سی</h2>
+        <p>متن پیام و محتوای عکس، صدا و فایل پیش از ارسال در دستگاه رمزنگاری می‌شوند. سرور برای رساندن پیام، نسخهٔ رمزنگاری‌شده و اطلاعاتی مثل فرستنده، گیرنده و زمان ارسال را نگه می‌دارد.</p>
+      </div>
+      <dl class="security-grid">
+        <div><dt><bdi>AES-256-GCM</bdi></dt><dd>برای رمزنگاری و تشخیص دست‌کاری در پیام‌ها و پیوست‌ها استفاده می‌شود.</dd></div>
+        <div><dt><bdi>ECDH · P-256</bdi></dt><dd>دستگاه‌ها با کلیدهای عمومی و خصوصی، کلید مشترک می‌سازند. در گروه، کلید فایل برای هر عضو جداگانه رمز می‌شود.</dd></div>
+        <div><dt><bdi>PBKDF2 · SHA-256</bdi></dt><dd>رمز بازیابی با ۲۰۰ هزار تکرار به کلیدی برای رمزنگاری پشتیبان کلید خصوصی تبدیل می‌شود.</dd></div>
+      </dl>
+      <p class="security-note">می‌توانی کد امنیتی گفتگوی خصوصی را با طرف مقابل مقایسه کنی. محتوای رسانه طبق دورهٔ ۳۰روزه از سرور پاک می‌شود و نسخهٔ ذخیره‌شده روی دستگاه باقی می‌ماند.</p>
+    </section>
     <section class="wrap install" id="install">
       <h2>نصب و شروع استفاده</h2>
       <h3>فایل نصب اندروید</h3>
@@ -108,5 +134,11 @@
       <a href="https://wa.me/989121988262" aria-label="ارسال پیام به سیدرضا هاشمی در واتس‌اپ">واتس‌اپ <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
+  <div class="wrap infrastructure">
+    <span lang="en" dir="ltr">Powered by</span>
+    <a href="https://pages.github.com/" lang="en" dir="ltr">GitHub Pages</a>
+    <a href="https://workers.cloudflare.com/" lang="en" dir="ltr">Cloudflare Workers</a>
+    <a href="https://developers.cloudflare.com/d1/" lang="en" dir="ltr">Cloudflare D1</a>
+  </div>
 </body>
 </html>
