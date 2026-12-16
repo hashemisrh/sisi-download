@@ -7,7 +7,10 @@
   <meta name="description" content="دانلود پیام‌رسان سی‌سی برای اندروید. گفتگوهای خصوصی و گروهی، پیام صوتی و ارسال فایل.">
   <title>سی‌سی — پیام‌رسان برای اندروید</title>
   <link rel="icon" href="sisi.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -28,7 +31,12 @@
         </div>
       </div>
       <div class="preview">
-        <div class="orbit" aria-hidden="true"></div>
+        <div class="line-scene" aria-hidden="true">
+          <div class="line-field"></div>
+          <div class="orbit orbit-violet"><i></i></div>
+          <div class="orbit orbit-mint"><i></i></div>
+          <div class="orbit orbit-silver"><i></i></div>
+        </div>
         <div class="device">
           <header class="device-top"><img src="sisi.png" alt="" width="40" height="40"><div><b id="demo-title">دوستان</b><small id="demo-subtitle">گفتگوی گروهی</small></div><span class="device-menu" aria-hidden="true">⋮</span></header>
           <div class="conversation" id="demo-chat" aria-live="polite">
@@ -59,6 +67,10 @@
       <ol><li>فایل <b dir="ltr">sisi-messenger.apk</b> را دانلود کن.</li><li>فایل دانلودشده را باز کن و مراحل نصب اندروید را دنبال کن.</li><li>سی‌سی را باز کن و با کدی که به ایمیلت می‌رسد وارد شو.</li></ol>
     </section>
   </main>
-  <footer class="wrap footer"><span><b dir="ltr">sisi</b> · پیام‌رسان سی‌سی</span><a href="https://github.com/hashemisrh/sisi-download/releases">نسخه‌های منتشرشده ↗</a></footer>
+  <footer class="wrap footer">
+    <span><b dir="ltr">sisi</b> · پیام‌رسان سی‌سی</span>
+    <div class="credit"><b>سیدرضا هاشمی</b><span dir="ltr" lang="en">S.Reza Hashemi</span></div>
+    <a href="https://github.com/hashemisrh/sisi-download/releases">نسخه‌های منتشرشده ↗</a>
+  </footer>
 </body>
 </html>
