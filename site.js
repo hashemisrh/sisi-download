@@ -52,3 +52,44 @@ for (const button of controls) {
     }
   });
 }
+
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+for (const surface of document.querySelectorAll("[data-motion]")) {
+  let bounds;
+  let tapTimer;
+
+  function reset() {
+    surface.classList.remove("motion-active");
+    for (const prop of ["--x", "--y", "--rx", "--ry"]) surface.style.removeProperty(prop);
+    bounds = undefined;
+  }
+
+  surface.addEventListener("pointerenter", event => {
+    if (reducedMotion.matches || event.pointerType === "touch") return;
+    bounds = surface.getBoundingClientRect();
+    surface.classList.add("motion-active");
+  });
+
+  surface.addEventListener("pointermove", event => {
+    if (reducedMotion.matches || !bounds || event.pointerType === "touch") return;
+    const clamp = n => Math.max(0, Math.min(1, n));
+    const x = clamp((event.clientX - bounds.left) / bounds.width);
+    const y = clamp((event.clientY - bounds.top) / bounds.height);
+    surface.style.setProperty("--x", (100 * x) + "%");
+    surface.style.setProperty("--y", (100 * y) + "%");
+    surface.style.setProperty("--rx", (6 * (.5 - y)) + "deg");
+    surface.style.setProperty("--ry", (8 * (x - .5)) + "deg");
+  });
+
+  surface.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch") reset();
+  });
+  surface.addEventListener("pointercancel", reset);
+  surface.addEventListener("pointerup", event => {
+    if (event.pointerType !== "touch" || reducedMotion.matches) return;
+    surface.classList.add("motion-active");
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(reset, 850);
+  });
+}

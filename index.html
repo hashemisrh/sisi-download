@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111225">
-  <meta name="description" content="دانلود پیام‌رسان سی‌سی برای اندروید. گفتگوهای خصوصی و گروهی، پیام صوتی و ارسال فایل.">
+  <meta name="description" content="دانلود پیام‌رسان سی‌سی برای اندروید. ثبت‌نام بدون شمارهٔ موبایل، فقط با یک آدرس ایمیل. گفتگوی خصوصی و گروهی، ارسال صدا و فایل.">
   <title>سی‌سی — پیام‌رسان برای اندروید</title>
   <link rel="icon" href="sisi.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="site.js?v=4"></script>
 </head>
 <body>
   <header class="wrap top">
@@ -22,12 +22,15 @@
   <main id="home">
     <section class="wrap hero" id="download">
       <div class="hero-copy">
-        <p class="platform">پیام‌رسان برای اندروید</p>
+        <p class="platform"><img src="sisi.png" alt="" width="31" height="31">پیام‌رسان برای اندروید</p>
         <h1>گفتگوهایت<br>در <em>سی‌سی</em></h1>
         <p class="intro">با دوستانت خصوصی یا گروهی گفتگو کن، پیام صوتی بفرست و عکس و فایل‌هایت را به اشتراک بگذار.</p>
+        <p class="email-signup"><strong>ثبت‌نام بدون شماره موبایل</strong> برای ساخت حساب فقط یک آدرس ایمیل نیاز داری. کد ورود به همان ایمیل فرستاده می‌شود.</p>
         <div class="download-row">
-          <a class="button" href="https://github.com/hashemisrh/sisi-download/releases/latest/download/sisi-messenger.apk">دانلود آخرین نسخه <span aria-hidden="true">↓</span></a>
-          <a class="quiet" href="https://github.com/hashemisrh/sisi-download/releases">مشاهدهٔ نسخه‌ها</a>
+          <a class="button download-button" data-motion href="https://github.com/hashemisrh/sisi-download/releases/latest/download/sisi-messenger.apk">
+            <span class="download-label">دانلود آخرین نسخه</span>
+            <span class="download-icon" aria-hidden="true"><i></i></span>
+          </a>
         </div>
       </div>
       <div class="preview">
@@ -57,20 +60,48 @@
     <section class="wrap features" id="features">
       <h2>از یک پیام کوتاه تا یک گفتگوی گروهی</h2>
       <div class="cards">
-        <article><span class="feature-icon" aria-hidden="true">↗</span><h3>گروه‌های دوستانه</h3><p>گروه بساز، با لینک دعوت عضو اضافه کن و مدیریت گروه را با چند ادمین تقسیم کن.</p></article>
-        <article><span class="feature-icon" aria-hidden="true">∿</span><h3>صدا، عکس و فایل</h3><p>صدا ضبط کن، از دوربین عکس بگیر یا در گفتگوی خصوصی و گروهی فایل تا ۱۰ مگابایت بفرست.</p></article>
-        <article><span class="feature-icon" aria-hidden="true">◎</span><h3>حریم خصوصی</h3><p>سی‌سی پیام‌ها را رمزنگاری می‌کند و می‌توانی روی گوشی سازگار، قفل اثر انگشت را فعال کنی.</p></article>
+        <article class="feature-card group-card" data-motion>
+          <div class="feature-visual group-visual" aria-hidden="true">
+            <span class="group-link"></span><span class="group-link"></span><span class="group-link"></span>
+            <i class="member-node node-one"></i><i class="member-node node-two"></i><i class="member-node node-three"></i>
+            <span class="visual-center group-center"></span>
+          </div>
+          <h3>گروه‌های دوستانه</h3>
+          <p>گروه بساز، با لینک دعوت عضو اضافه کن و مدیریت گروه را با چند ادمین تقسیم کن.</p>
+        </article>
+        <article class="feature-card media-card" data-motion>
+          <div class="feature-visual media-visual" aria-hidden="true">
+            <i style="--height:18px;--delay:-.2s"></i><i style="--height:35px;--delay:-.7s"></i>
+            <i style="--height:50px;--delay:-.4s"></i><i style="--height:26px;--delay:-.1s"></i>
+            <i style="--height:64px;--delay:-.6s"></i><i style="--height:43px;--delay:-.3s"></i>
+            <i style="--height:54px;--delay:-.8s"></i><i style="--height:28px;--delay:-.35s"></i>
+            <i style="--height:38px;--delay:-.45s"></i><i style="--height:18px;--delay:-.5s"></i>
+          </div>
+          <h3>صدا، عکس و فایل</h3>
+          <p>صدا ضبط کن، از دوربین عکس بگیر یا در گفتگوی خصوصی و گروهی فایل تا ۱۰ مگابایت بفرست.</p>
+        </article>
+        <article class="feature-card privacy-card" data-motion>
+          <div class="feature-visual privacy-visual" aria-hidden="true">
+            <i class="privacy-ring"></i><i class="privacy-ring"></i>
+            <span class="visual-center privacy-lock"></span>
+          </div>
+          <h3>حریم خصوصی</h3>
+          <p>سی‌سی پیام‌ها را رمزنگاری می‌کند و می‌توانی روی گوشی سازگار، قفل اثر انگشت را فعال کنی.</p>
+        </article>
       </div>
     </section>
     <section class="wrap install" id="install">
       <h2>نصب روی اندروید</h2>
-      <ol><li>فایل <b dir="ltr">sisi-messenger.apk</b> را دانلود کن.</li><li>فایل دانلودشده را باز کن و مراحل نصب اندروید را دنبال کن.</li><li>سی‌سی را باز کن و با کدی که به ایمیلت می‌رسد وارد شو.</li></ol>
+      <ol><li>فایل <b dir="ltr">sisi-messenger.apk</b> را دانلود کن.</li><li>فایل دانلودشده را باز کن و مراحل نصب اندروید را دنبال کن.</li><li>سی‌سی را باز کن، ایمیلت را وارد کن و با کدی که به ایمیل می‌رسد وارد شو.</li></ol>
     </section>
   </main>
   <footer class="wrap footer">
-    <span><b dir="ltr">sisi</b> · پیام‌رسان سی‌سی</span>
+    <a class="brand footer-brand" href="#home"><img src="sisi.png" alt="" width="34" height="34"><b dir="ltr">sisi</b></a>
     <div class="credit"><b>سیدرضا هاشمی</b><span dir="ltr" lang="en">S.Reza Hashemi</span></div>
-    <a href="https://github.com/hashemisrh/sisi-download/releases">نسخه‌های منتشرشده ↗</a>
+    <div class="contact-links" aria-label="راه‌های تماس">
+      <a href="mailto:hashemi.srh@gmail.com" dir="ltr">hashemi.srh@gmail.com</a>
+      <a href="https://wa.me/989121988262" aria-label="ارسال پیام به سیدرضا هاشمی در واتس‌اپ">واتس‌اپ <span aria-hidden="true">↗</span></a>
+    </div>
   </footer>
 </body>
 </html>
