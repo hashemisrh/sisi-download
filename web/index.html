@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6C5CE7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>sisi Messenger</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet: #6C5CE7; --teal: #00A8A0;
+    --bg: #F7F6FB; --surface: #FFFFFF; --ink: #1B1838; --muted: #6B6889; --line: #E2E0F0; --danger: #C0392B;
+    --radius: 16px;
+    --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+    --sab: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+    --sal: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+    --sar: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F0E1D; --surface: #19172F; --ink: #F1F0FA; --muted: #A29FC2; --line: #2C2A47; --danger: #FF8A7A; color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+      --bg: #0F0E1D; --surface: #19172F; --ink: #F1F0FA; --muted: #A29FC2; --line: #2C2A47; --danger: #FF8A7A; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased;
+    padding: var(--sat) var(--sar) var(--sab) var(--sal);
+  }
+  .screen { min-height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 32px 20px; }
+  .screen.active { display: flex; }
+  .wrap { width: 100%; max-width: 400px; }
+  .logo { width: 84px; height: 84px; display: block; margin: 0 0 28px; border-radius: 24px; }
+  h1 { font-size: 28px; line-height: 1.4; font-weight: 800; margin: 0 0 10px; white-space: pre-line; }
+  .lead { color: var(--muted); margin: 0 0 24px; font-size: 15px; white-space: pre-line; }
+  .lead strong { color: var(--ink); font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+  label, .lbl { display: block; font-size: 14px; font-weight: 500; margin: 18px 0 8px; }
+  .field, select.field {
+    width: 100%; height: 52px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+    border: 1.5px solid var(--line); border-radius: var(--radius); direction: ltr; text-align: left;
+  }
+  select.field { direction: inherit; text-align: start; }
+  .field::placeholder { color: var(--muted); opacity: .7; }
+  .field:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(108,92,231,.18); }
+  .btn {
+    width: 100%; height: 52px; margin-top: 14px; border: 0; border-radius: var(--radius); font: inherit; font-size: 16px; font-weight: 700;
+    color: #fff; background: linear-gradient(135deg, var(--violet), var(--teal)); cursor: pointer;
+  }
+  .btn.alt { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: .55; }
+  .btn:focus-visible, .link:focus-visible, .otp input:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  .link { background: none; border: 0; padding: 6px 4px; font: inherit; font-size: 14px; color: var(--violet); cursor: pointer; font-weight: 500; white-space: nowrap; }
+  .link:disabled { color: var(--muted); }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+  .error { min-height: 22px; margin: 10px 0 0; color: var(--danger); font-size: 14px; }
+  .otp { position: relative; display: flex; gap: 10px; direction: ltr; justify-content: space-between; }
+  .otp input { width: 100%; min-width: 0; height: 58px; text-align: center; font: inherit; font-size: 24px; font-weight: 700; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; }
+  .otp input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(108,92,231,.18); }
+  .otp input:nth-child(1) { --merge: 2.5; }
+  .otp input:nth-child(2) { --merge: 1.5; }
+  .otp input:nth-child(3) { --merge: .5; }
+  .otp input:nth-child(4) { --merge: -.5; }
+  .otp input:nth-child(5) { --merge: -1.5; }
+  .otp input:nth-child(6) { --merge: -2.5; }
+  .otp.bad { --result: var(--danger); }
+  .otp.good { --result: #15803d; }
+  .otp-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .otp:is(.bad, .good) input {
+    color: var(--result); border-color: var(--result);
+    animation: otp-merge 290ms ease-in forwards;
+  }
+  .otp-result {
+    display: none; position: absolute; inset: 0; margin: auto;
+    width: 52px; height: 52px; border: 2px solid currentColor; border-radius: 50%;
+    color: var(--result); background: var(--surface); align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .otp:is(.bad, .good) .otp-result { display: flex; animation: otp-result 220ms 195ms ease-out both; }
+  .otp.bad .otp-result::before {
+    content: ""; width: 29px; height: 3px; border-radius: 2px; background: currentColor; transform: rotate(-45deg);
+  }
+  .otp.good .otp-result::before {
+    content: ""; width: 20px; height: 11px; border: solid currentColor; border-width: 0 0 3px 3px;
+    transform: translateY(-2px) rotate(-45deg);
+  }
+  @keyframes otp-merge {
+    75% { opacity: .8; }
+    to { transform: translateX(calc(var(--merge) * (100% + 10px))) scale(.55); opacity: 0; }
+  }
+  @keyframes otp-result {
+    from { opacity: 0; transform: scale(.65); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .otp:is(.bad, .good) input { animation: none; opacity: 0; }
+    .otp:is(.bad, .good) .otp-result { animation: none; }
+  }
+
+  /* بالا و پایین */
+  #home, #chat, #settings, #about { justify-content: flex-start; align-items: stretch; padding: 0; }
+  #chat { height: calc(100dvh - var(--sat) - var(--sab)); min-height: 0; }
+  .top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top img.ic { width: 36px; height: 36px; border-radius: 10px; }
+  .top .who { flex: 1; min-width: 0; line-height: 1.3; }
+  .top .who b { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top .who small { display: block; font-size: 12px; color: var(--muted); direction: ltr; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pad { padding: 8px 20px 32px; max-width: 440px; width: 100%; margin: 0 auto; }
+  .addbar { padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .addbar .field { margin-bottom: 8px; height: 46px; }
+  .addbar .btn { height: 46px; margin-top: 4px; }
+  #list { overflow-y: auto; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .av { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--violet), var(--teal)); overflow: hidden; }
+  .av img { width: 100%; height: 100%; object-fit: cover; }
+  .av.big { width: 84px; height: 84px; font-size: 32px; }
+  .item .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.5; }
+  .name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .item .nm { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .em { font-size: 12px; color: var(--muted); direction: ltr; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .pv { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { flex: none; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; background: var(--violet); color: #fff; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; display: grid; place-items: center; }
+  .empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 24px; }
+  .empty svg { width: 96px; height: 96px; margin-bottom: 14px; }
+  .empty h2 { margin: 0 0 6px; font-size: 20px; }
+  .empty p { margin: 0 0 8px; color: var(--muted); max-width: 300px; font-size: 15px; }
+  .empty .btn { width: auto; padding: 0 22px; }
+
+  #msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 14px; background: var(--chatbg, none); }
+  .chat-date { align-self: center; margin: 8px 0 4px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; }
+  .bub { max-width: 82%; padding: 8px 12px; border-radius: 16px; word-break: break-word; }
+  .bub.out { align-self: flex-start; color: #fff; background: linear-gradient(135deg, var(--violet), var(--teal)); }
+  .bub.in { align-self: flex-end; background: var(--surface); border: 1px solid var(--line); }
+  html[dir="ltr"] .bub.out { align-self: flex-end; }
+  html[dir="ltr"] .bub.in { align-self: flex-start; }
+  .bub .t { white-space: pre-wrap; }
+  .bub .meta { font-size: 11px; opacity: .8; margin-top: 2px; }
+  .tick.read { color: #BFF6F2; font-weight: 700; }
+  #f-send { display: flex; gap: 8px; padding: 10px; background: var(--surface); border-top: 1px solid var(--line); align-items: center; }
+  #f-send .field { height: 46px; flex: 1; min-width: 0; unicode-bidi: plaintext; direction: rtl; text-align: start; }
+  #f-send .btn { width: auto; margin: 0; height: 46px; padding: 0 18px; }
+  #f-send .back { width: 40px; height: 46px; font-size: 22px; padding: 0; color: var(--muted); }
+  #e-chat { margin: 0; padding: 0 14px; min-height: 0; }
+
+  .sw { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sw button { width: 38px; height: 38px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; padding: 0; }
+  .sw button.on { border-color: var(--ink); }
+  .sw button.ph { width: auto; border-radius: 19px; padding: 0 14px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); font: inherit; font-size: 13px; }
+  .chk { display: flex; align-items: center; gap: 10px; margin: 14px 0; }
+  .prof { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+  #lk-in { text-align: center; letter-spacing: 8px; font-size: 24px; }
+  .about p { white-space: pre-line; color: var(--muted); font-size: 15px; }
+  .about a { color: var(--violet); direction: ltr; unicode-bidi: isolate; }
+  .neti { color: #2ECC71; display: grid; place-items: center; }
+  .neti .slash { display: none; }
+  .neti.off { color: #E74C3C; }
+  .neti.off .slash { display: block; }
+  .netbar { background: #C0392B; color: #fff; font-size: 13px; padding: 6px 14px; text-align: center; }
+  .netbar.warn { background: #D68910; cursor: pointer; }
+  #f-send { align-items: flex-end; }
+  #f-send .field { height: auto; min-height: 46px; max-height: 120px; padding: 10px 14px; resize: none; line-height: 1.5; font-family: inherit; }
+  .bub { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; }
+  .sh-back { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  .sh-box { position: relative; width: 100%; max-width: 520px; margin: 0 auto; background: var(--surface); border-radius: 20px 20px 0 0; padding: 14px 16px calc(14px + var(--sab)); }
+  .sh-title { text-align: center; font-weight: 700; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; }
+  .sh-box .btn { height: 48px; margin-top: 8px; }
+  .btn.danger { color: var(--danger); }
+  #zoom { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+  #zoom img { width: min(92vw, 80vh); height: min(92vw, 80vh); object-fit: cover; border-radius: 24px; }
+  .av img, #st-av img { cursor: zoom-in; }
+  .chat-photo { display: block; max-width: 100%; max-height: 260px; border-radius: 10px; cursor: zoom-in; }
+  .photo-btn { flex: none; width: 40px; height: 46px; display: grid; place-items: center; color: var(--muted); border-radius: 50%; }
+  .photo-btn:active:not(:disabled) { color: var(--violet); background: var(--line); }
+  .photo-btn svg { width: 24px; height: 24px; }
+  .chat-audio { width: min(235px, 60vw); height: 42px; display: block; }
+  .stop-mic { display: none; width: 14px; height: 14px; border-radius: 3px; background: currentColor; }
+  #b-voice { position: relative; }
+  #b-voice.recording { color: var(--danger); }
+  #b-voice.sending { color: var(--violet); opacity: 1; }
+  #b-voice:is(.recording, .sending)::after {
+    content: ""; position: absolute; width: 30px; height: 30px;
+    border-radius: 50%; border: 2px solid currentColor; border-inline-end-color: transparent;
+    animation: voice-spin .85s linear infinite; pointer-events: none;
+  }
+  #b-voice.sending svg { opacity: 0; }
+  #voice-status:not(:empty) { padding: 4px 14px; color: var(--muted); font-size: 12px; }
+  @keyframes voice-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    #b-voice:is(.recording, .sending)::after { animation: none; }
+  }
+  #b-voice.recording svg { display: none; }
+  #b-voice.recording .stop-mic { display: block; }
+  .photo-btn:disabled { opacity: .4; }
+  .message-actions .sh-box {
+    width: calc(100% - 24px); max-width: 360px;
+    padding: 8px 10px calc(8px + var(--sab));
+    border: 1px solid var(--line); box-shadow: 0 -12px 42px rgba(0,0,0,.18);
+  }
+  .message-actions .sh-box, .message-actions .sh-box * {
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; caret-color: transparent;
+  }
+  .message-actions #sh-btns { max-height: 48vh; overflow-y: auto; }
+  .message-actions .sh-title { font-size: 13px; font-weight: 750; padding: 4px 8px; }
+  .message-actions .btn { font-size: 14px; cursor: pointer; }
+  .message-actions #sh-btns .btn {
+    display: flex; align-items: center; gap: 9px; text-align: start;
+    border: 0; border-radius: 10px; height: auto; min-height: 44px; margin: 0; padding: 6px 8px;
+  }
+  .message-actions #sh-btns .btn:active { background: var(--line); }
+  .message-actions #sh-btns svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  .message-actions #sh-cancel { display: flex; align-items: center; justify-content: center; gap: 7px; height: 44px; margin-top: 6px; }
+  .message-actions #sh-cancel::before {
+    content: ""; width: 14px; height: 14px;
+    background: linear-gradient(45deg, transparent 46%, currentColor 46% 54%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, currentColor 46% 54%, transparent 54%);
+  }
+  #group-profile, #group-picker { width: min(390px, calc(100% - 24px)); max-height: 85vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 20px; padding: 18px; background: var(--surface); color: var(--ink); }
+  #group-profile::backdrop, #group-picker::backdrop { background: rgba(0,0,0,.45); }
+  #group-profile textarea { height: 85px; resize: vertical; }
+  #group-profile input[type=file] { height: auto; padding: 9px; }
+  #group-preview { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin-bottom: 6px; }
+  .group-info-description { font-size: 13px; font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 100px; overflow-y: auto; margin: 4px 0; }
+  .group-sender { display: block; font-size: 12px; color: var(--violet); margin-bottom: 3px; overflow-wrap: anywhere; }
+  .group-marker { display: inline-flex; flex: none; align-items: center; color: var(--muted); }
+  .group-marker svg, .group-contact svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  .group-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .group-picker-head h2 { font-size: 17px; margin: 0; }
+  #group-picker-search { height: 44px; direction: inherit; }
+  #group-picker-list { overflow: auto; overscroll-behavior: contain; max-height: min(45dvh, 360px); margin-top: 8px; }
+  .group-contact { width: 100%; display: flex; align-items: center; gap: 10px; text-align: start; padding: 8px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+  .group-contact:active:not(:disabled) { background: var(--line); }
+  .group-contact:disabled { cursor: default; }
+  .group-contact .av { width: 36px; height: 36px; pointer-events: none; }
+  .group-contact-text { display: grid; flex: 1; min-width: 0; }
+  .group-contact-text b, .group-contact-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .group-contact-text b { font-size: 14px; }
+  .group-contact-text small, .group-picker-empty, #group-picker-status { color: var(--muted); font-size: 12px; }
+  .group-contact-action { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--violet); background: var(--line); }
+  .group-contact.is-member .group-contact-action { color: var(--muted); background: transparent; }
+  .group-contact-email { min-height: 46px; color: var(--violet); overflow-wrap: anywhere; }
+  .group-contact-email svg { flex: none; }
+  .group-picker-empty { padding: 8px 2px; }
+  #group-picker-status { margin: 8px 0 0; }
+  #group-picker-status:empty { display: none; }
+  .message-file { border: 1px solid currentColor; border-radius: 9px; background: transparent; color: inherit; font: inherit; text-align: start; padding: 6px 9px; overflow-wrap: anywhere; cursor: pointer; }
+  #f-send:has(#b-file:not([hidden])) { gap: 5px; }
+  #f-send #b-file { width: 34px; }
+  .sendbtn { width: 46px; height: 46px; flex: none; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; background: linear-gradient(135deg, var(--violet), var(--teal)); }
+  .sendbtn svg { width: 22px; height: 22px; fill: #fff; }
+  html[dir="rtl"] .sendbtn svg { transform: scaleX(-1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .screen.active .wrap { animation: rise .4s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+
+<main class="screen active" id="s-email">
+  <form class="wrap" id="f-email" novalidate>
+    <img class="logo" src="icons/icon.svg" alt="sisi">
+    <h1 data-i="tagline"></h1>
+    <p class="lead" data-i="leadEmail"></p>
+    <label for="email" data-i="email"></label>
+    <input class="field" id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required>
+    <p class="error" id="e-email" role="alert"></p>
+    <button class="btn" id="b-email" type="submit" data-i="getCode"></button>
+  </form>
+</main>
+
+<main class="screen" id="s-code">
+  <form class="wrap" id="f-code" novalidate>
+    <h1 data-i="enterCode"></h1>
+    <p class="lead"><span data-i="sentTo1"></span> <strong id="sent-to"></strong> <span data-i="sentTo2"></span></p>
+    <div class="otp" id="otp">
+      <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="1">
+      <input inputmode="numeric" maxlength="1" aria-label="2">
+      <input inputmode="numeric" maxlength="1" aria-label="3">
+      <input inputmode="numeric" maxlength="1" aria-label="4">
+      <input inputmode="numeric" maxlength="1" aria-label="5">
+      <input inputmode="numeric" maxlength="1" aria-label="6">
+      <span class="otp-result" aria-hidden="true"></span>
+    </div>
+    <span id="otp-status" class="otp-status" role="status"></span>
+    <p class="error" id="e-code" role="alert"></p>
+    <button class="btn" id="b-code" type="submit" data-i="login"></button>
+    <div class="row">
+      <button class="link" id="b-back" type="button" data-i="changeEmail"></button>
+      <button class="link" id="b-resend" type="button" disabled></button>
+    </div>
+  </form>
+</main>
+
+<main class="screen" id="home">
+  <header class="top">
+    <img class="ic" src="icons/icon.svg" alt="">
+    <div class="who"><b>sisi</b></div>
+    <span class="neti" aria-label="network"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path class="slash" d="M3 3l18 18"/></svg></span>
+    <button class="link" id="b-groups" type="button" data-i="groupLabel"></button>
+    <button class="link" id="b-add" type="button" data-i="addContact"></button>
+    <button class="link" id="b-set" type="button" data-i="settings"></button>
+  </header>
+  <div class="netbar net" hidden></div>
+  <div class="netbar warn" id="bk-bar" hidden data-i="backupBar"></div>
+  <form class="addbar" id="f-add" hidden>
+    <input class="field" id="add-name" data-p="nameOpt" autocomplete="off" maxlength="40" style="direction:inherit;text-align:start">
+    <input class="field" id="add-email" type="email" inputmode="email" data-p="friendEmail" autocomplete="off">
+    <p class="error" id="e-add" role="alert"></p>
+    <button class="btn" type="submit" data-i="addStart"></button>
+  </form>
+  <div id="list"></div>
+  <section class="empty" id="empty">
+    <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <rect x="8" y="12" width="80" height="58" rx="22" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+      <path d="M30 70v14l16-14" fill="var(--surface)" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="34" cy="41" r="4" fill="#6C5CE7"/><circle cx="48" cy="41" r="4" fill="#3F8FD0"/><circle cx="62" cy="41" r="4" fill="#00A8A0"/>
+    </svg>
+    <h2 data-i="noChats"></h2>
+    <p data-i="noChatsHint"></p>
+    <button class="btn" id="b-inv2" type="button" data-i="invite"></button>
+  </section>
+</main>
+
+<main class="screen" id="chat">
+  <header class="top">
+    <button class="link" id="b-cback" type="button" data-i="back"></button>
+    <span id="c-av" style="display:flex;cursor:pointer"></span>
+    <div class="who" id="c-who" style="cursor:pointer"><b id="c-name"></b><small id="c-sub"></small></div>
+    <span class="neti" aria-label="network"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path class="slash" d="M3 3l18 18"/></svg></span>
+    <button class="link" id="b-ttl" type="button"></button>
+    <button class="link" id="b-menu" type="button" aria-label="menu" style="font-size:22px;padding:2px 8px">⋮</button>
+  </header>
+  <div class="netbar net" hidden></div>
+  <div id="msgs"></div>
+  <p class="error" id="e-chat" role="alert"></p>
+  <div id="voice-status" role="status"></div>
+  <form id="f-send">
+    <button class="link back" id="b-cback2" type="button" aria-label="back">‹</button>
+    <input type="file" id="f-photo" accept="image/*" hidden>
+    <input type="file" id="f-camera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="f-audio" accept="audio/*" hidden>
+    <input type="file" id="f-file" hidden>
+    <button class="link photo-btn" id="b-file" type="button" aria-label="File" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg></button>
+    <button class="link photo-btn" id="b-photo" type="button" aria-label="Photo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.4"/><path d="m3.5 17 4-4 3 3 4-5 6 6"/></svg></button>
+    <button class="link photo-btn" id="b-voice" type="button" aria-label="Audio" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 18.5V22m-3 0h6"/></svg><span class="stop-mic" aria-hidden="true"></span></button>
+    <textarea class="field" id="msg" rows="1" data-p="msgPh" maxlength="2000"></textarea>
+    <button class="sendbtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </form>
+</main>
+
+<main class="screen" id="settings">
+  <header class="top">
+    <button class="link" id="b-sback0" type="button" data-i="back"></button>
+    <div class="who"><b data-i="settings"></b></div>
+  </header>
+  <div class="pad">
+    <div class="prof">
+      <div class="av big" id="st-av"></div>
+      <div>
+        <div id="st-email" dir="ltr" style="font-size:14px;color:var(--muted)"></div>
+        <button class="link" id="b-av" type="button" data-i="changePhoto"></button>
+        <button class="link" id="b-avrm" type="button" data-i="removePhoto"></button>
+        <input type="file" id="f-av" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <div class="lbl" data-i="language"></div>
+    <select class="field" id="sel-lang"><option value="fa">فارسی</option><option value="en">English</option></select>
+
+    <div class="lbl" data-i="theme"></div>
+    <select class="field" id="sel-theme">
+      <option value="system" data-i="themeSys"></option><option value="light" data-i="themeLight"></option><option value="dark" data-i="themeDark"></option>
+    </select>
+
+    <div class="lbl" data-i="accent"></div>
+    <div class="sw" id="accents"></div>
+
+    <div class="lbl" data-i="chatBg"></div>
+    <div class="sw" id="bgs"></div>
+    <input type="file" id="f-bg" accept="image/*" hidden>
+
+    <div class="lbl" data-i="lock"></div>
+    <button class="btn alt" id="b-pin" type="button" style="margin-top:0"></button>
+    <label class="chk" id="bio-row" hidden><input type="checkbox" id="bio"> <span data-i="bio"></span></label>
+    <p class="lead" id="st-bio" hidden style="margin:0;font-size:12px"></p>
+    <p class="lead" id="st-fp" style="margin:14px 0 0;font-size:12px"></p>
+
+    <div id="notif-box" hidden>
+      <label class="chk"><input type="checkbox" id="sel-notif"> <span data-i="notifTitle"></span></label>
+      <button class="btn alt" type="button" id="notif-battery" data-i="notifBattery"></button>
+      <p class="lead" data-i="notifHelp" style="margin:10px 0 0;font-size:12px"></p>
+    </div>
+
+    <div class="lbl" data-i="backupTitle"></div>
+    <button class="btn alt" id="b-backup" type="button" style="margin-top:0"><span data-i="backupBtn"></span> <span id="st-backup"></span></button>
+    <button class="btn alt" id="b-inv" type="button" data-i="invite"></button>
+    <button class="btn alt" id="b-about" type="button" data-i="about"></button>
+    <button class="btn alt" id="b-out" type="button" data-i="logout"></button>
+    <button class="link" id="b-sback" type="button" data-i="back" style="margin-top:10px"></button>
+  </div>
+</main>
+
+<main class="screen" id="about">
+  <header class="top">
+    <button class="link" id="b-aback0" type="button" data-i="back"></button>
+    <div class="who"><b data-i="about"></b></div>
+  </header>
+  <div class="pad about">
+    <img class="logo" src="icons/icon.svg" alt="sisi" style="margin-top:24px">
+    <h1 style="font-size:24px">sisi Messenger</h1>
+    <p id="ab-ver"></p>
+    <p id="ab-diag" dir="ltr" style="font-size:12px;text-align:start;direction:ltr"></p>
+    <p data-i="aboutText"></p>
+    <p><span data-i="devBy"></span> S.Reza Hashemi<br><a href="mailto:Hashemi.srh@gmail.com">HASHEMI.SRH@GMAIL.COM</a></p>
+    <button class="link" id="b-aback" type="button" data-i="back"></button>
+  </div>
+</main>
+
+<main class="screen" id="s-rec">
+  <form class="wrap" id="f-rec" novalidate>
+    <h1 id="rec-title" style="font-size:24px"></h1>
+    <p class="lead" id="rec-lead"></p>
+    <input class="field" id="rec-in" type="password" autocomplete="new-password" data-p="recPh" style="direction:inherit;text-align:start">
+    <p class="error" id="e-rec" role="alert"></p>
+    <button class="btn" id="rec-submit" type="submit" data-i="ok"></button>
+    <button class="link" id="rec-skip" type="button" style="margin-top:8px"></button>
+  </form>
+</main>
+
+<main class="screen" id="lock">
+  <form class="wrap" id="f-lock" novalidate>
+    <img class="logo" src="icons/icon.svg" alt="sisi">
+    <h1 id="lk-title"></h1>
+    <input class="field" id="lk-in" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+    <p class="error" id="lk-err" role="alert"></p>
+    <button class="btn" type="submit" data-i="ok"></button>
+    <div class="row">
+      <button class="link" id="lk-bio" type="button" data-i="fingerprint"></button>
+      <button class="link" id="lk-cancel" type="button" data-i="cancel"></button>
+    </div>
+    <button class="link" id="lk-forgot" type="button" data-i="forgot" style="margin-top:8px"></button>
+  </form>
+</main>
+
+<dialog id="group-picker" aria-labelledby="group-picker-title">
+  <header class="group-picker-head">
+    <h2 id="group-picker-title" data-i="addGroupMember"></h2>
+    <button class="link" id="group-picker-close" type="button" data-i="groupPickerDone"></button>
+  </header>
+  <input class="field" id="group-picker-search" type="search" autocomplete="off" data-p="groupSearchContacts" aria-labelledby="group-picker-title">
+  <div id="group-picker-list"></div>
+  <p id="group-picker-status" role="status"></p>
+</dialog>
+<dialog id="group-profile">
+  <form id="group-form">
+    <h2 id="group-heading"></h2>
+    <label class="lbl" for="group-title" data-i="groupName"></label>
+    <input class="field" id="group-title" required maxlength="60">
+    <label class="lbl" for="group-description" data-i="groupDescription"></label>
+    <textarea class="field" id="group-description" maxlength="400"></textarea>
+    <label class="lbl" for="group-photo" data-i="photoMessage"></label>
+    <img id="group-preview" alt="" hidden>
+    <input class="field" type="file" id="group-photo" accept="image/*">
+    <button class="link" type="button" id="group-remove-photo" data-i="groupRemovePhoto" hidden></button>
+    <p class="error" id="group-error" role="alert"></p>
+    <button class="btn" type="submit" id="group-save" data-i="groupSave"></button>
+    <button class="btn alt" type="button" id="group-close" data-i="cancel"></button>
+  </form>
+</dialog>
+<div id="zoom" hidden><img id="zoom-img" alt=""></div>
+
+<div id="sheet" hidden>
+  <div class="sh-back" id="sh-back"></div>
+  <div class="sh-box"><div class="sh-title" id="sh-title"></div><div id="sh-btns"></div><button class="btn alt" id="sh-cancel" type="button" data-i="cancel"></button></div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="chat.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = window.SISI_API = "https://sisi-api.hashemisrh-temp1.workers.dev";
+  var $ = function (id) { return document.getElementById(id); };
+  var SCREENS = ["s-email", "s-code", "home", "chat", "settings", "about", "lock", "s-rec"];
+
+  function store(key, val) {
+    try { if (val === null) localStorage.removeItem(key); else if (val !== undefined) localStorage.setItem(key, val); else return localStorage.getItem(key); } catch (e) {}
+    return null;
+  }
+  function show(id) { SCREENS.forEach(function (s) { $(s).classList.toggle("active", s === id); }); window.scrollTo(0, 0); }
+  function post(path, body) {
+    return fetch(API + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: "network" }; });
+  }
+  function digits(s) {
+    return String(s).replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; }).replace(/\D/g, "");
+  }
+  var email = "", timer = null;
+
+  $("f-email").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = $("email").value.trim().toLowerCase();
+    $("e-email").textContent = "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $("e-email").textContent = T("e_invalid_email"); return; }
+    sendCode(v, $("b-email"), $("e-email"));
+  });
+  function sendCode(v, btn, errEl) {
+    var old = btn.textContent;
+    btn.disabled = true; btn.textContent = T("sending");
+    post("/api/otp/request", { email: v }).then(function (r) {
+      btn.disabled = false; btn.textContent = old;
+      if (!r.ok) { errEl.textContent = T("e_" + r.error) !== "e_" + r.error ? T("e_" + r.error) : T("e_network"); return; }
+      email = v; $("sent-to").textContent = v; clearOtp(); show("s-code"); startCountdown();
+      document.querySelectorAll("#otp input")[0].focus();
+    });
+  }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#otp input"));
+  var verifyingOtp = false;
+  function clearOtp(keepError) {
+    boxes.forEach(function (b) { b.value = ""; });
+    $("otp").classList.remove("bad", "good");
+    $("otp-status").textContent = "";
+    if (!keepError) $("e-code").textContent = "";
+  }
+  function setOtpBusy(busy) {
+    verifyingOtp = busy;
+    boxes.forEach(function (box) { box.readOnly = busy; });
+    $("b-code").disabled = busy;
+    $("b-back").disabled = busy;
+  }
+  function otpValue() { return boxes.map(function (b) { return b.value; }).join(""); }
+  boxes.forEach(function (box, i) {
+    box.addEventListener("input", function () {
+      var d = digits(box.value); box.value = d.slice(-1);
+      $("otp").classList.remove("bad"); $("e-code").textContent = "";
+      if (d && i < boxes.length - 1) boxes[i + 1].focus();
+      if (otpValue().length === 6) $("f-code").requestSubmit();
+    });
+    box.addEventListener("keydown", function (e) { if (!verifyingOtp && e.key === "Backspace" && !box.value && i > 0) { boxes[i - 1].focus(); boxes[i - 1].value = ""; } });
+    box.addEventListener("paste", function (e) {
+      if (verifyingOtp) { e.preventDefault(); return; }
+      var d = digits((e.clipboardData || window.clipboardData).getData("text")).slice(0, 6);
+      if (!d) return; e.preventDefault();
+      d.split("").forEach(function (c, k) { boxes[k].value = c; });
+      boxes[Math.min(d.length, 5)].focus();
+      if (d.length === 6) $("f-code").requestSubmit();
+    });
+  });
+  $("f-code").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (verifyingOtp) return;
+    var code = otpValue();
+    if (code.length !== 6) { $("e-code").textContent = T("e_invalid_input"); return; }
+    setOtpBusy(true);
+    var btn = $("b-code");
+    btn.textContent = T("checking");
+    $("e-code").textContent = "";
+    post("/api/otp/verify", { email: email, code: code }).then(function (r) {
+      if (!r.ok) {
+        var key = "e_" + r.error;
+        $("e-code").textContent = T(key) !== key ? T(key) : T("e_network");
+        if (r.error === "wrong_code") {
+          $("otp").classList.add("bad");
+          setTimeout(function () {
+            clearOtp(true);
+            setOtpBusy(false);
+            btn.textContent = T("login");
+            boxes[0].focus();
+          }, 640);
+        } else {
+          setOtpBusy(false);
+          btn.textContent = T("login");
+        }
+        return;
+      }
+      stopCountdown();
+      $("otp").classList.add("good");
+      $("otp-status").textContent = T("otpSuccess");
+      store("sisi_token", r.token);
+      store("sisi_email", r.user.email);
+      setTimeout(function () {
+        clearOtp();
+        setOtpBusy(false);
+        btn.textContent = T("login");
+        window.sisiStart(r.user.email);
+      }, 520);
+    });
+  });
+  $("b-back").addEventListener("click", function () { stopCountdown(); show("s-email"); $("email").focus(); });
+  $("b-resend").addEventListener("click", function () { if (!verifyingOtp) sendCode(email, $("b-resend"), $("e-code")); });
+  function startCountdown() {
+    stopCountdown();
+    var left = 60, b = $("b-resend"); b.disabled = true; b.textContent = T("resend") + " (" + left + ")";
+    timer = setInterval(function () {
+      left--;
+      if (left <= 0) { stopCountdown(); b.disabled = false; b.textContent = T("resend"); } else b.textContent = T("resend") + " (" + left + ")";
+    }, 1000);
+  }
+  function stopCountdown() { if (timer) { clearInterval(timer); timer = null; } }
+
+  window.sisiShow = show;
+  window.sisiLogout = function () { store("sisi_token", null); store("sisi_email", null); $("email").value = ""; show("s-email"); };
+  window.sisiRelabel = function () { var b = $("b-resend"); if (b && !timer) b.textContent = T("resend"); };
+
+  // اگر حاشیه‌های امن اندروید اعمال نشد، حاشیه‌ی احتیاطی می‌گذاریم تا زیر نوار وضعیت و دکمه‌های اندروید نرود
+  function insetsFallback() {
+    var native = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform();
+    if (!native) return;
+    var p = document.createElement("div");
+    p.style.cssText = "position:fixed;top:0;left:0;visibility:hidden;padding-top:var(--sat);padding-bottom:var(--sab)";
+    document.body.appendChild(p);
+    var cs = getComputedStyle(p), top = parseFloat(cs.paddingTop) || 0, bot = parseFloat(cs.paddingBottom) || 0;
+    document.body.removeChild(p);
+    if (!top) document.documentElement.style.setProperty("--sat", "34px");
+    if (!bot) document.documentElement.style.setProperty("--sab", "48px");
+  }
+  insetsFallback();
+  window.applyLang();
+  if (store("sisi_token") && store("sisi_email")) window.sisiStart(store("sisi_email"));
+
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0 && !(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform())) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>

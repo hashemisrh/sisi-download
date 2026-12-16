@@ -149,3 +149,10 @@ h2{font-size:clamp(22px,3vw,34px);line-height:1.45;margin-bottom:22px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;gap:28px;padding-block:37px}.intro,.email-signup{margin-inline:auto}.platform{justify-content:center}.download-row{justify-content:center}.preview{width:min(100%,460px);margin-inline:auto}.cards{grid-template-columns:1fr}.features{padding-block:33px}}
 @media(max-width:480px){.wrap{width:calc(100% - 28px)}nav{display:none}.top{min-height:67px}h1{font-size:57px}.intro{font-size:15px}.features{margin-top:4px}.footer{grid-template-columns:1fr auto;min-height:0;padding-block:16px;row-gap:14px}.contact-links{justify-content:end}.credit{grid-column:1/-1;grid-row:2;border-top:1px solid var(--line);padding-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.feature-card,.download-button{transform:none!important}}
+
+.web-button{display:inline-flex;align-items:center;gap:12px;min-height:51px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;color:var(--text);font-size:14px;font-weight:650;transition:border-color .2s,background .2s}
+.web-button:hover,.web-button:focus-visible{border-color:var(--purple);background:#b8a7ff16}
+.web-button span{color:var(--purple)}
+.install h3{margin:0 0 7px;font-size:16px}
+.install .web-install-title{margin-top:22px}
+.web-install{color:var(--muted);max-width:680px;font-size:14px;margin-bottom:8px}
