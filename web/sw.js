@@ -1,8 +1,8 @@
 const scope = new URL(self.registration.scope);
 const prefix = "sisi-pwa:" + scope.pathname + ":";
-const cacheName = prefix + "0.5.17-2";
+const cacheName = prefix + "0.5.18-1";
 const shell = new Set([
-  "index.html", "chat.js?v=5172", "i18n.js?v=5172", "manifest.webmanifest",
+  "index.html", "chat.js?v=5181", "i18n.js?v=5181", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"
 ].map(path => new URL(path, scope).href));
 const start = new URL("index.html", scope).href;
