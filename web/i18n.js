@@ -84,6 +84,7 @@
     stickerMood2: ["تبریک", "Congratulations"],
     stickerMood3: ["عالیه", "Wonderful"],
     stickerMood4: ["دمت گرم", "Thank you"],
+    reactionUnavailable: ["واکنش‌ها بارگیری نشدند. اتصال یا نسخهٔ سرور را بررسی کنید.", "Couldn't load reactions. Check your connection or server version."],
     reactionLoading: ["در حال دریافت واکنش‌ها…", "Loading reactions…"],
     photoMessage: ["عکس", "Photo"],
     otpSuccess: ["?? ????? ??.", "Code verified."],

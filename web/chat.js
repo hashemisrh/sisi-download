@@ -214,7 +214,7 @@
   function leaveChat() { stopRecording(true); S.peer = null; $("msgs").dataset.init = ""; go("home"); render(); }
   // یک مرحله به عقب؛ اگر کاری برای انجام نبود false برمی‌گرداند (یعنی خروج از اپ)
   function goBack() {
-    if ($("sticker-picker").open) { $("sticker-picker").close(); return true; }
+    if ($("sticker-picker").hasAttribute("open")) { closeStickerPicker(); return true; }
     if ($("group-picker").open) { $("group-picker").close(); return true; }
     if ($("group-profile").open) { $("group-profile").close(); return true; }
     if ($("lock").classList.contains("active")) {
@@ -316,7 +316,7 @@
   var deviceUnlockPending = false;
   function relock() {
     if (S.id && lock() && !$("lock").classList.contains("active")) {
-      if ($("sticker-picker").open) $("sticker-picker").close();
+      if ($("sticker-picker").hasAttribute("open")) closeStickerPicker();
       if ($("group-picker").open) $("group-picker").close();
       if ($("group-profile").open) $("group-profile").close();
       $("sheet").hidden = true;
@@ -576,7 +576,7 @@
     }
     if (stickerNumber(m.text)) actions = actions.filter(function (action) { return action[3] !== "share"; });
     sheet(T("messageActions"), actions, true);
-    if (reactionsAvailable) drawReactionOptions(m);
+    drawReactionOptions(m);
   }
   function actionFailed() { $("e-chat").textContent = T("sendFail"); }
   function messageMedia(m) {
@@ -815,15 +815,27 @@
         button.type = "button";
         button.appendChild(stickerArt(id));
         button.addEventListener("click", function () {
-          $("sticker-picker").close();
+          closeStickerPicker();
           sendChatText(stickerPrefix + id + "]]", false);
         });
         box.appendChild(button);
       }
     }
-    $("sticker-picker").showModal();
+    var picker = $("sticker-picker");
+    if (picker.hasAttribute("open")) return;
+    if (typeof picker.showModal === "function") picker.showModal();
+    else {
+      picker.classList.add("sticker-fallback");
+      picker.setAttribute("open","");
+      $("sticker-close").focus();
+    }
   });
-  $("sticker-close").addEventListener("click", function () { $("sticker-picker").close(); });
+  function closeStickerPicker() {
+    var picker = $("sticker-picker");
+    if (typeof picker.close === "function") picker.close();
+    else picker.removeAttribute("open");
+  }
+  $("sticker-close").addEventListener("click", closeStickerPicker);
 
   var reactionIcons = {like:"👍",dislike:"👎",red:"❤️",purple:"💜",blue:"💙",green:"💚",thanks:"🙏",flower:"🌷",party:"🎉"};
   var reactionsAvailable = false, reactionCache = new Map(), reactionPeer = "", reactionRequest = 0, reactionPollAt = 0;
@@ -881,10 +893,15 @@
     if (cached) { draw(cached); return; }
     var holder=el("div","reaction-loading",T("reactionLoading"));
     box.appendChild(holder);
+    function unavailable() {
+      if (holder.isConnected) holder.textContent = T("reactionUnavailable");
+    }
     fetchReactionRows(m.peer,!!m.group,[reactionId(m)]).then(function (r) {
-      if (r.ok && S.id===account && holder.isConnected && !$("sheet").hidden) draw(r.reactions);
-      else holder.remove();
-    }).catch(function () { holder.remove(); });
+      if (S.id!==account || !holder.isConnected || $("sheet").hidden) return;
+      if (!r.ok || !Array.isArray(r.reactions)) { unavailable(); return; }
+      reactionsAvailable = true;
+      draw(r.reactions);
+    }).catch(unavailable);
   }
   function setMessageReaction(m,reaction,mine) {
     if (!reactionsAvailable) return;
