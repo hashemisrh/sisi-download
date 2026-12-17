@@ -154,21 +154,7 @@ h2{font-size:clamp(22px,3vw,34px);line-height:1.45;margin-bottom:22px}
 .install .web-install-title{margin-top:22px}
 .web-install{color:var(--muted);max-width:680px;font-size:14px;margin-bottom:8px}
 
-.access-panel {
-  position:relative; isolation:isolate; overflow:hidden; width:min(100%,440px); margin-bottom:13px;
-  padding:15px; border:1px solid #b8a7ff70; border-radius:20px;
-  background:radial-gradient(ellipse at 18% 0,#6d52c77a,transparent 58%),linear-gradient(140deg,#2c2550,#202038);
-  box-shadow:0 12px 40px #0a071e63;
-}
-.access-panel::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.5;
-  background:repeating-linear-gradient(130deg,transparent 0 29px,#d2c3ff30 30px,transparent 31px 48px);
-  mask-image:radial-gradient(ellipse at 20% 5%,black,transparent 76%); animation:line-drift 12s linear infinite;
-}
-.access-copy h2{margin:1px 0 1px;font-size:23px}
-.access-copy p{margin:0 0 12px;color:#ded6f5;font-size:13px}
-.pwa-label,.apk-label{font-size:11px;font-weight:800;letter-spacing:.07em;padding:1px 8px;border-radius:20px}
-.pwa-label{display:inline-block;background:#d3c4ff24;color:#e8dbff}
+.apk-label{font-size:11px;font-weight:800;letter-spacing:.07em;padding:1px 8px;border-radius:20px}
 .pwa-launch{
   --x:50%;--y:50%;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
   overflow:hidden;min-height:55px;gap:12px;padding:8px 13px;border-radius:13px;
@@ -214,3 +200,24 @@ h2{font-size:clamp(22px,3vw,34px);line-height:1.45;margin-bottom:22px}
 .infrastructure a:hover{text-decoration:underline}
 @media(max-width:760px){.access-panel{margin-inline:auto}.platform-list{justify-content:center}.security-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.pwa-launch,.pwa-launch .launch-arrow{transform:none!important}}
+
+.top-actions{display:flex;gap:6px;flex-shrink:0}
+.top-actions a:hover{border-color:var(--purple)}
+.hero h1{font-size:clamp(40px,6.2vw,80px);line-height:1.24;margin-bottom:16px}
+.hero h1 em{display:block;font-size:.73em}
+.hero-actions{display:grid;gap:10px;width:min(100%,410px)}
+.hero-actions .pwa-launch,.hero-actions .android-download{min-height:60px;width:100%;font-size:16px;font-weight:850;padding:8px 14px}
+.hero-actions .android-download{background:linear-gradient(112deg,#9bf2c9,#c8f7a7);color:#152f26;border:0}
+.android-download .android-symbol{background:#1b503b}
+.android-download .android-symbol::before,.android-download .android-symbol::after{background:#1b503b}
+.android-download .android-symbol i{background:#b3f3bc;box-shadow:7px 0 #b3f3bc}
+.android-download .apk-label{margin-inline-start:auto;color:#184631;background:#195b3921}
+.hero-actions .pwa-launch,.hero-actions .android-download{animation:launch-pulse 4.8s ease-in-out infinite}
+.hero-actions .android-download{animation-delay:-2.4s}
+.preview .device{animation:device-float 6.5s ease-in-out infinite}
+.security-details summary{cursor:pointer;color:var(--purple);width:fit-content}
+.install .platform-list{margin:8px 0 12px}
+@keyframes launch-pulse{50%{box-shadow:0 6px 25px #b8a7ff46}}
+@keyframes device-float{50%{translate:0 -6px}}
+@media(max-width:760px){.hero-actions{margin-inline:auto}.hero h1{font-size:clamp(43px,9vw,66px)}.install .platform-list{justify-content:flex-start}}
+@media(max-width:480px){.top-actions .top-download{padding:5px 8px;font-size:12px}}
